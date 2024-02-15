@@ -1,18 +1,18 @@
-## Configuration de base du protocole EIGRP avec IPv4
+# Configuration de base du protocole EIGRP avec IPv4
 
-### Objectifs
+## Objectifs
 
 - **Partie 1** : configuration du routage EIGRP
 
 - **Partie 2** : vérification du routage EIGRP
 
-### Contexte
+## Contexte
 
 Au cours de cet exercice, vous allez mettre en œuvre les configurations EIGRP de base, notamment les commandes réseau, les interfaces passives et la désactivation de la récapitulation automatique. Vous vérifierez ensuite votre configuration EIGRP à l'aide de plusieurs commandes d'affichage, puis testerez la connectivité de bout en bout.
 
-### Partie 1
+## Partie 1
 
-#### Étape 1 : Activez le processus de routage EIGRP.
+### Étape 1 : Activez le processus de routage EIGRP.
 ```
 en 
 conf t
@@ -28,11 +28,11 @@ Pour les systèmes autonomes, EIGRP prend en charge les plages de numéros suiva
 Lorsque vous configurez EIGRP sur un routeur Cisco avec le numéro de système autonome comme indiqué dans votre commande (`router eigrp 1`), vous spécifiez quel processus EIGRP est utilisé et ce numéro doit correspondre sur tous les routeurs dans le même domaine EIGRP pour qu'ils puissent établir des relations de voisinage et échanger des informations de routage.
 
 
-#### Étape 2 : Annoncez les réseaux connectés directement.
+### Étape 2 : Annoncez les réseaux connectés directement.
 
 - `show ip route`
 
-##### Adresses du sous-réseau
+#### Adresses du sous-réseau
 
 Les adresses de sous-réseau représentent un ensemble d'adresses IP regroupées dans un bloc logique défini par un masque de sous-réseau. Ces adresses sont utilisées pour segmenter un réseau plus grand en sous-réseaux plus petits pour améliorer la gestion du réseau, la sécurité et l'efficacité du routage. Par exemple, dans votre sortie :
 
@@ -41,7 +41,7 @@ Les adresses de sous-réseau représentent un ensemble d'adresses IP regroupées
 
 Ces adresses sont marquées par le code "C" (connecté directement) dans la table de routage, indiquant que le routeur a une interface directement connectée à ces sous-réseaux.
 
-##### Adresses de l'interface
+#### Adresses de l'interface
 
 Les adresses d'interface sont des adresses IP spécifiques assignées à des interfaces particulières sur les dispositifs de réseau comme les routeurs ou les commutateurs. Ces adresses permettent la communication avec le dispositif sur le réseau. Par exemple, dans votre sortie :
 
@@ -50,15 +50,35 @@ Les adresses d'interface sont des adresses IP spécifiques assignées à des int
 
 Les adresses marquées par le code "L" (local) dans la table de routage représentent les adresses IP assignées aux interfaces du routeur. Ces adresses sont utilisables pour la gestion du routeur ou comme points de terminaison pour les sessions de gestion réseau.
 
-##### Différence Clé
+#### Différence Clé
 
 La différence clé entre les deux types d'adresses est leur utilisation et leur portée :
 
 - **Adresses du sous-réseau** : Utilisées pour définir un ensemble d'adresses IP dans un bloc logique pour le routage et l'organisation du réseau. Elles indiquent la portée et la taille du sous-réseau.
 - **Adresses de l'interface** : Référencent des adresses IP spécifiques assignées à des interfaces de dispositifs de réseau. Elles sont utilisées pour la communication directe avec le dispositif.
 
+__Configurez EIGRP de R1__
 ```
 network 172.16.1.0 0.0.0.255
 network 172.16.3.0 0.0.0.3
 network 192.168.10.4 0.0.0.3
 ```
+### Étape 3 :  Configurez des interfaces passives.
+```
+passive-interface g0/0
+```
+
+### Étape 4 :  Désactivez la récapitulation automatique.
+```
+no auto-summary
+```
+La commande `no autosummary` est utilisée dans les configurations de protocoles de routage à vecteur de distance comme RIP et EIGRP sur les routeurs Cisco. Son but est de désactiver la fonctionnalité d'autosummarization (résumé automatique) du protocole de routage.
+
+#### Fonction d'Autosummarization
+
+Par défaut, certains protocoles de routage à vecteur de distance effectuent un résumé automatique aux limites des réseaux de classe (A, B, C). Cela signifie que lorsqu'un routeur envoie des informations de routage entre différentes interfaces, il résume les routes en utilisant l'adresse de réseau de classe la plus élevée commune. Cette fonction peut simplifier la table de routage et réduire la taille des mises à jour de routage, mais elle peut aussi causer des problèmes dans les réseaux modernes qui utilisent largement le CIDR (Classless Inter-Domain Routing) pour une allocation d'adresse IP plus efficace et flexible.
+
+#### Impact de `no autosummary`
+
+Lorsque vous configurez un protocole de routage avec `no autosummary`, vous indiquez au routeur de ne pas effectuer ce résumé automatique aux limites de réseau. Cela permet de maintenir la précision des informations de routage spécifiques au sous-réseau, ce qui est essentiel dans les réseaux qui utilisent des masques de sous-réseau de longueur variable (VLSM). En d'autres termes, cela assure que les mises à jour de routage incluent toutes les routes spécifiques au sous-réseau, plutôt que des résumés de réseau de classe, favorisant ainsi une plus grande précision et flexibilité dans la gestion des routes.
+
