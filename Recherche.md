@@ -40,6 +40,6 @@ L'avenir de la vie privée implique de naviguer à travers des questions complex
 ## Sources
 
 - Gartner Identifies Top Five Trends in Privacy Through 2024. Disponible sur [Gartner](https://www.gartner.com).
-- The Future of Privacy | Pew Research Center. Disponible sur [Pew Research Center](https://www.pewresearch.org).
+- The Future of Privacy | Pew Research Center. Disponible sur [Pew Research Center](https://www.pewresearch.org/internet/2014/12/18/future-of-privacy/).
 - Protecting privacy in an AI-driven world | Brookings. Disponible sur [Brookings](https://www.brookings.edu).
 
