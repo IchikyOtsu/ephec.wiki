@@ -82,3 +82,4 @@ Par défaut, certains protocoles de routage à vecteur de distance effectuent un
 
 Lorsque vous configurez un protocole de routage avec `no autosummary`, vous indiquez au routeur de ne pas effectuer ce résumé automatique aux limites de réseau. Cela permet de maintenir la précision des informations de routage spécifiques au sous-réseau, ce qui est essentiel dans les réseaux qui utilisent des masques de sous-réseau de longueur variable (VLSM). En d'autres termes, cela assure que les mises à jour de routage incluent toutes les routes spécifiques au sous-réseau, plutôt que des résumés de réseau de classe, favorisant ainsi une plus grande précision et flexibilité dans la gestion des routes.
 
+### Étape 5 : Enregistrez les configurations.
