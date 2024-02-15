@@ -56,3 +56,9 @@ La différence clé entre les deux types d'adresses est leur utilisation et leur
 
 - **Adresses du sous-réseau** : Utilisées pour définir un ensemble d'adresses IP dans un bloc logique pour le routage et l'organisation du réseau. Elles indiquent la portée et la taille du sous-réseau.
 - **Adresses de l'interface** : Référencent des adresses IP spécifiques assignées à des interfaces de dispositifs de réseau. Elles sont utilisées pour la communication directe avec le dispositif.
+
+```
+network 172.16.1.0 0.0.0.255
+network 172.16.3.0 0.0.0.3
+network 192.168.10.4 0.0.0.3
+```
