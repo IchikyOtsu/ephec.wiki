@@ -14,5 +14,45 @@ Au cours de cet exercice, vous allez mettre en œuvre les configurations EIGRP d
 
 #### Étape 1 : Activez le processus de routage EIGRP.
 ```
-DD
+en 
+conf t
+router eigrp 1
 ```
+Le protocole EIGRP (Enhanced Interior Gateway Routing Protocol) utilise un numéro de système autonome (AS) pour identifier une instance unique du processus de routage EIGRP. Cette identification permet à plusieurs processus EIGRP de fonctionner indépendamment sur le même routeur sans interférer les uns avec les autres.
+
+Pour les systèmes autonomes, EIGRP prend en charge les plages de numéros suivantes :
+
+- **Plage de numéros de système autonome 32 bits** : Initialement, EIGRP utilisait une plage de numéros AS 16 bits, allant de 1 à 65535. Cependant, avec les extensions pour prendre en charge une plus grande variété de déploiements et la compatibilité avec BGP, EIGRP a été amélioré pour supporter une plage de numéros AS 32 bits.
+- **Plage étendue** : 1 à 4294967295 (1 à \(2^{32} - 1\)).
+
+Lorsque vous configurez EIGRP sur un routeur Cisco avec le numéro de système autonome comme indiqué dans votre commande (`router eigrp 1`), vous spécifiez quel processus EIGRP est utilisé et ce numéro doit correspondre sur tous les routeurs dans le même domaine EIGRP pour qu'ils puissent établir des relations de voisinage et échanger des informations de routage.
+
+
+#### Étape 2 : Annoncez les réseaux connectés directement.
+
+- `show ip route`
+
+##### Adresses du sous-réseau
+
+Les adresses de sous-réseau représentent un ensemble d'adresses IP regroupées dans un bloc logique défini par un masque de sous-réseau. Ces adresses sont utilisées pour segmenter un réseau plus grand en sous-réseaux plus petits pour améliorer la gestion du réseau, la sécurité et l'efficacité du routage. Par exemple, dans votre sortie :
+
+- `172.16.1.0/24` et `172.16.3.0/30` représentent les adresses de sous-réseau. Elles dénotent un ensemble d'adresses IP disponibles pour les hôtes dans ces sous-réseaux spécifiques.
+- `192.168.10.4/30` est également une adresse de sous-réseau indiquant un petit bloc d'adresses.
+
+Ces adresses sont marquées par le code "C" (connecté directement) dans la table de routage, indiquant que le routeur a une interface directement connectée à ces sous-réseaux.
+
+##### Adresses de l'interface
+
+Les adresses d'interface sont des adresses IP spécifiques assignées à des interfaces particulières sur les dispositifs de réseau comme les routeurs ou les commutateurs. Ces adresses permettent la communication avec le dispositif sur le réseau. Par exemple, dans votre sortie :
+
+- `172.16.1.1/32` et `172.16.3.1/32` représentent les adresses IP attribuées aux interfaces spécifiques du routeur. Le masque `/32` indique une adresse spécifique, utilisée ici pour identifier une interface unique sur le routeur.
+- `192.168.10.5/32` est une autre adresse d'interface indiquant une adresse IP unique assignée à une interface spécifique.
+
+Les adresses marquées par le code "L" (local) dans la table de routage représentent les adresses IP assignées aux interfaces du routeur. Ces adresses sont utilisables pour la gestion du routeur ou comme points de terminaison pour les sessions de gestion réseau.
+
+##### Différence Clé
+
+La différence clé entre les deux types d'adresses est leur utilisation et leur portée :
+
+- **Adresses du sous-réseau** : Utilisées pour définir un ensemble d'adresses IP dans un bloc logique pour le routage et l'organisation du réseau. Elles indiquent la portée et la taille du sous-réseau.
+- **Adresses de l'interface** : Référencent des adresses IP spécifiques assignées à des interfaces de dispositifs de réseau. Elles sont utilisées pour la communication directe avec le dispositif.
