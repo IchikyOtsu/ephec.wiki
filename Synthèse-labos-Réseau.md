@@ -29,8 +29,38 @@ PCA et PCB doivent communiquer à travers un réseau qui comprend les routeurs R
 #### Étape 1: Chemin EIGRP
 
 1. **Examinez le chemin EIGRP**:
-   - Sur RA, utilisez la commande `show ip route` pour afficher la table de routage. Notez les codes de protocole et leurs significations.
-   - **Configuration de la route**: Déterminez le chemin que les données empruntent entre PCA et PCB, le nombre de sauts, et la bande passante minimale sur ce chemin.
+   - Sur RA, utilisez la commande `show ip route` pour afficher la table de routage. 
+D'après la sortie de la commande `show ip route` sur le routeur RA, voici l'analyse des informations clés concernant la table de routage et la sélection des chemins pour les protocoles EIGRP et RIPv2.
+
+#### Codes de protocole dans la table de routage :
+
+- **C** : Connecté directement
+- **D** : EIGRP (Enhanced Interior Gateway Routing Protocol)
+- Les autres codes représentent différents types de routes ou protocoles de routage, mais dans ce contexte, nous nous concentrerons sur EIGRP, indiqué par le code "D".
+
+#### Chemins EIGRP :
+
+- Les routes marquées avec le code **D** (EIGRP) incluent plusieurs destinations au sein du réseau 64.0.0.0/8, avec des sous-réseaux spécifiques et des métriques associées.
+- Chaque route EIGRP listée montre la destination, la métrique (par exemple, [90/2172416] où 90 est la distance administrative d'EIGRP et 2172416 est la métrique composite basée sur la bande passante, le délai, etc.), l'interface de sortie, et le temps depuis la dernière mise à jour.
+- Les métriques montrent la préférence d'EIGRP pour certains chemins par rapport à d'autres, basée sur la bande passante et le délai, principalement.
+
+#### Analyse des chemins :
+
+- **Vers 64.101.0.4/30**, **64.101.0.8/30**, **64.101.0.12/30**, et **64.103.0.0/24** : Ces routes passent toutes par l'interface FastEthernet1/0, avec des métriques indiquant le coût de chaque chemin. Le chemin via 64.101.0.2 est récurrent, indiquant un chemin préféré pour plusieurs destinations.
+- **Vers 64.102.0.4/30** et **64.102.0.8/30** : Ces routes utilisent l'interface Serial0/0/0 via 64.102.0.2, montrant une autre voie préférée pour certaines destinations.
+
+#### Implications pour la configuration de RIP :
+
+- Pour forcer RA à préférer les routes RIPv2, vous avez modifié la distance administrative pour RIP à 89. Cela rend les routes apprises par RIP plus préférables que celles apprises par EIGRP (dont la distance administrative est de 90 par défaut).
+- La première colonne entre parenthèses ([90/...]) dans chaque entrée de route EIGRP indique la distance administrative, qui est utilisée pour comparer la fiabilité des informations provenant de différents protocoles de routage.
+
+Cette analyse de la table de routage EIGRP sur RA fournit une base pour comprendre comment EIGRP évalue et sélectionne les chemins. Pour la suite, en ajustant la distance administrative de RIP, vous pouvez observer comment RA réévalue les chemins préférés en fonction de ces nouvelles préférences.
+
+
+
+
+
+
 
 #### Étape 2: Chemin RIPv2
 
