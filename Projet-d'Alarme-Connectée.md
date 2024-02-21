@@ -34,17 +34,18 @@ L'alarme utilise principalement le **capteur de mouvement PIR** pour détecter l
 - La particularité de cette alarme réside dans sa capacité à ajuster l'intensité sonore de l'alerte en fonction de la proximité du mouvement détecté. Plus l'objet est proche, plus le son produit par le **mini haut-parleur** est fort.
 - Il y aurait un compte à rebours également affiché au démarrage de l'alarme sur un afficheur et grâce à la led d'activation afin de laisser le temps au propriétaire de désactiver l'alarme.
 - une app web pour activer et désactiver l'alarme.
+
 ## Horaire
 
 Les dates importantes durant le Q2 pour le projet :
-11 février : tous être inscrit dans un groupe
-21 février : faire présentation de 5 mins du projet
-18 mars : faire présentation avancement du projet durant mois de mars avec rapport de 2-3 pages (idéalement composé de ceci :
-• Objectifs du projet basés sur l’idée du groupe
-• Répartition du travail au sein du groupe
-• Schéma électronique finalisé et définitif de la carte dans Eagle
-• Etat d’avancement général
-• Etat d’avancement de la simulation (si applicable)
-• Etat d’avancement de la programmation
-•...) 
-Dernière semaine de cours de Mai : présentation oral final devant jury/prof
+- 11 février : tous être inscrit dans un groupe
+- 21 février : faire présentation de 5 mins du projet
+- 18 mars : faire présentation avancement du projet durant mois de mars avec rapport de 2-3 pages (idéalement composé de ceci :
+  - Objectifs du projet basés sur l’idée du groupe
+  - Répartition du travail au sein du groupe
+  - Schéma électronique finalisé et définitif de la carte dans Eagle
+  - Etat d’avancement général
+  - Etat d’avancement de la simulation (si applicable)
+  - Etat d’avancement de la programmation
+
+- Dernière semaine de cours de Mai : présentation oral final devant jury/prof
