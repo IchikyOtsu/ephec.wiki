@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Ce projet vise à développer une alarme connectée capable de détecter des mouvements à distance et d'alerter l'utilisateur en conséquence. L'objectif est de concevoir un système fiable et interactif pour des applications de sécurité domestique ou de surveillance.
+Ce projet vise à développer une alarme connectée capable de détecter des mouvements à distance et d'alerter l'utilisateur en conséquence. 
 
 ## Composants Disponibles
 
