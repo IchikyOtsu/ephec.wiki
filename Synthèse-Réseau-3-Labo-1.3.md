@@ -41,3 +41,6 @@ Votre mission est de résoudre les problèmes de voisinage EIGRP, d'utiliser les
 | eigrp 11 au lieu de 1 dans R1 | supprimer le 11 et tout mettre dans le 1 | Résolu |
 |  |  | Résolu |
 |  | | R
+
+
+clear ospf ipv6 process
