@@ -38,6 +38,6 @@ Votre mission est de résoudre les problèmes de voisinage EIGRP, d'utiliser les
 
 | Problème identifié | Solution proposée | État de résolution |
 |--------------------|-------------------|---------------------|
-| Les voisins EIGRP ne s'établissent pas entre R1 et R2 | Vérifier les configurations EIGRP et les adresses IP sur les interfaces concernées | Résolu |
-| Absence de routes EIGRP dans la table de routage de R3 | Assurer que toutes les interfaces nécessaires sont incluses dans la configuration EIGRP | Résolu |
-| PC1 ne peut pas pinger PC3 | Confirmer les configurations de passerelle par défaut et les annonces EIGRP | R
+| eigrp 11 au lieu de 1 dans R1 | supprimer le 11 et tout mettre dans le 1 | Résolu |
+|  |  | Résolu |
+|  | | R
