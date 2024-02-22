@@ -33,3 +33,9 @@ ipv6 route ::/0 ::
 ipv6 router eigrp 1
 redistribute static
 ```
+
+### Verification
+
+Normalement on devrais ping les ipv4 avec les ipv6 et inversement cependant on utilisera pas les enveloppes car dans packet tracer les enveloppes n'aimes pas le passage de IPv6 à IPv4 et inversement.
+
+
