@@ -20,5 +20,16 @@ Route vers internet : `ip route 0.0.0.0 0.0.0.0 0.0.0.0`
 router eigrp 1
 redistribute static
 ```
+### Partie 2 : propagation d'une route par défaut avec le protocole EIGRP pour IPv6
 
+IPv6-Edge : 
 
+```
+en 
+conf t
+
+ipv6 route ::/0 ::
+
+ipv6 router eigrp 1
+redistribute static
+```
